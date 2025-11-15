@@ -1,0 +1,38 @@
+<div class="chat-container">
+  <h2>💬 Chat Test</h2>
+
+  <!-- Khung chọn user -->
+  <div class="user-select-box">
+    <label for="userSelect"><b>Chọn người để chat:</b></label>
+    <select id="userSelect" [(ngModel)]="receiverId" (ngModelChange)="selectUserById($event)">
+      <option value="">-- Chọn user --</option>
+      @for (user of users; track $index) {
+        <option [value]="user.id">{{ user.name }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="connection-info">
+    <p><b>Status:</b> {{ status }}</p>
+    <p><b>Sender:</b> {{ senderId }} | <b>Receiver:</b> {{ receiverId }}</p>
+  </div>
+
+  <div class="chat-box">
+    @for (msg of messages; track $index) {
+      <div class="message">
+        <span class="sender">{{ msg.senderId }}:</span>
+        <span class="content">{{ msg.content }}</span>
+      </div>
+    }
+  </div>
+
+  <div class="input-box">
+    <input
+      type="text"
+      placeholder="Nhập tin nhắn..."
+      [(ngModel)]="newMessage"
+      (keyup.enter)="sendMessage()"
+    />
+    <button (click)="sendMessage()">Gửi</button>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="container text-center">
+  <h1 class="display-5">Account</h1>
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+      <form (ngSubmit)="updateUser()">
+        <div class="mb-3">
+          <label for="name">Họ và tên</label>
+          <input type="text" class="form-control" id="name" [(ngModel)]="userDetails.name" name="name">
+        </div>
+        <div class="mb-3">
+          <label for="dob">Password</label>
+          <input type="datetime-local" class="form-control" id="dob" [(ngModel)]="userDetails.dob" name="dob">
+        </div>
+        <button type="submit" class="btn btn-primary">Update</button>
+      </form>
+    </div>
+  </div>
+</div>

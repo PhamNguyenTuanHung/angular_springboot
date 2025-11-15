@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Chat SockJS/STOMP</title>
+</head>
+<body>
+<h3>Chat Test</h3>
+<input type="text" id="message" placeholder="Type message" />
+<button onclick="sendMessage()">Send</button>
+<ul id="messages"></ul>
+
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.5.2/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+<script>
+  let sessionId = "session1"; // session vừa tạo
+  let senderId = "0ad38515-b52c-4307-a1dc-1df7c1fa5c3d";
+  let receiverId = "d1de6f68-f2ec-42c3-ba00-ccb39916cde3";
+
+  let socket = new SockJS('http://localhost:8080/ws-support');
+  let stompClient = Stomp.over(socket);
+
+  stompClient.connect({}, function(frame) {
+    console.log('Connected: ' + frame);
+
+    // Subscribe topic session
+    stompClient.subscribe('/topic/session/' + sessionId, function(message) {
+      let msg = JSON.parse(message.body);
+      let li = document.createElement('li');
+      li.textContent = msg.senderId + ': ' + msg.content;
+      document.getElementById('messages').appendChild(li);
+    });
+  });
+
+  function sendMessage() {
+    let content = document.getElementById('message').value;
+    if (!content) return;
+
+    let msg = {
+      sessionId: sessionId,
+      senderId: senderId,
+      receiverId: receiverId,
+      content: content
+    };
+
+    stompClient.send("/app/chat.send", {}, JSON.stringify(msg));
+    document.getElementById('message').value = '';
+  }
+</script>
+</body>
+</html>

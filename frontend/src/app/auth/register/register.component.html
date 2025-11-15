@@ -1,0 +1,44 @@
+<div class="container text-center">
+  <h1 class="display-5">Register</h1>
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+      <form #registerForm="ngForm" (ngSubmit)="register()">
+
+        <div class="mb-3">
+          <label for="username">Username</label>
+          <input type="text" class="form-control" id="username" [(ngModel)]="username" name="username" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="firstname">First Name</label>
+          <input type="text" class="form-control" id="firstname" [(ngModel)]="firstname" name="firstname" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="lastname">Last Name</label>
+          <input type="text" class="form-control" id="lastname" [(ngModel)]="lastname" name="lastname" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="dob">Date of Birth</label>
+          <input type="date" class="form-control" id="dob" [(ngModel)]="dob" name="dob" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="password">Password</label>
+          <input type="password" class="form-control" id="password" [(ngModel)]="password" name="password" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" class="form-control" id="confirmPassword" [(ngModel)]="confirmPassword"
+                 name="confirmPassword" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Register</button>
+      </form>
+
+    </div>
+  </div>
+
+</div>
